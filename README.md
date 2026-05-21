@@ -68,7 +68,7 @@ Your system continuously:
    - summarize current coding session
    - summarize meeting notes
 
-### Phase 2 - Later
+### Phase 2 - Implemented Foundation
 
 - **Scroll-aware memory**: detect scrolling, avoid duplicate screenshots, stitch content together, maintain continuity.
 - **App awareness**: know Chrome, VSCode, Slack, terminal, PDFs, and more.
@@ -120,6 +120,12 @@ Optional packages for stronger OCR and embeddings:
 pip install pytesseract sentence-transformers requests
 ```
 
+Optional package for voice interaction:
+
+```powershell
+pip install SpeechRecognition PyAudio
+```
+
 You also need the Tesseract OCR executable installed if you want `pytesseract` OCR. Without it, the agent still captures screenshots and stores metadata, but OCR text will be empty until an OCR provider is available.
 
 ## Run It
@@ -154,6 +160,12 @@ Summarize recent context:
 screen-agent summarize --minutes 30
 ```
 
+Show an app-aware timeline with continuity/change labels:
+
+```powershell
+screen-agent timeline --minutes 60
+```
+
 Ask the agent:
 
 ```powershell
@@ -171,6 +183,44 @@ If you are running the command from a terminal, use a delay and switch to the ta
 ```powershell
 screen-agent ask "What is happening on my screen?" --delay 3
 ```
+
+Coding assistant mode:
+
+```powershell
+screen-agent code
+screen-agent code --question "explain the error on my screen"
+```
+
+Meeting mode:
+
+```powershell
+screen-agent meeting --minutes 90
+```
+
+Voice interaction:
+
+```powershell
+screen-agent voice
+```
+
+Autonomous workflow target finding:
+
+```powershell
+screen-agent workflow "Open the PPO config I was editing yesterday"
+```
+
+For safety, the workflow command reports the best matching target first instead of opening files automatically.
+
+## Phase 2 Behavior
+
+- Scroll-aware memory compares each new capture to the previous capture from the same app/window.
+- Similar captures are marked as `scroll_or_minor_change`.
+- Exact text duplicates are marked as `duplicate_text`.
+- Each capture gets a continuity key and stitched text trail.
+- App awareness classifies memories into modes such as `coding`, `reading`, `meeting`, `conversation`, `writing`, and `general`.
+- Coding mode scans recent VSCode/terminal memory for visible files, errors, tracebacks, warnings, and recent code text.
+- Meeting mode scans Zoom/Meet/Teams context for readable meeting text and possible action items.
+- Voice mode listens for a spoken question when optional microphone dependencies are installed.
 
 ## Data Location
 

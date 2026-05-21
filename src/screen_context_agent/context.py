@@ -16,6 +16,12 @@ class ScreenContext:
     entities: list[str]
     image_hash: str
     ocr_provider: str
+    app_category: str = "unknown"
+    mode: str = "general"
+    continuity_key: str = ""
+    change_type: str = "new_context"
+    text_fingerprint: str = ""
+    stitched_text: str = ""
 
 
 def extract_entities(text: str) -> list[str]:

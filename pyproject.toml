@@ -18,6 +18,7 @@ dependencies = [
 ocr = ["pytesseract>=0.3.10"]
 embeddings = ["sentence-transformers>=2.7.0"]
 llm = ["requests>=2.31.0"]
+voice = ["SpeechRecognition>=3.10.0", "PyAudio>=0.2.14"]
 dev = ["pytest>=8.0.0"]
 
 [project.scripts]
@@ -25,4 +26,3 @@ screen-agent = "screen_context_agent.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
